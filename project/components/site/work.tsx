@@ -74,7 +74,23 @@ export function Work() {
                       {project.tagline}
                     </p>
                   </div>
-                  <p className="text-pretty leading-relaxed">{project.summary}</p>
+                  <div className="space-y-2 text-pretty leading-relaxed">
+                    <p>{project.summary}</p>
+                    {project.recognition && (
+                      <p className="text-sm text-muted-foreground">
+                        {project.recognition.prefix}
+                        <a
+                          href={project.recognition.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-4 text-foreground hover:text-brand"
+                        >
+                          {project.recognition.label}
+                        </a>
+                        .
+                      </p>
+                    )}
+                  </div>
                   <dl className="flex flex-col gap-3 text-sm">
                     <div className="rounded-xl bg-secondary p-3">
                       <dt className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
