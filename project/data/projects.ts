@@ -73,11 +73,6 @@ export type Project = {
   category: string
   filters: ProjectCategory[]
   summary: string
-  recognition?: {
-    prefix: string
-    label: string
-    url: string
-  }
   problem: string
   solution: string
   metrics: Metric[]
@@ -328,12 +323,7 @@ export const projects: Project[] = [
     category: 'Healthcare / Conversational AI',
     filters: ['HealthTech', 'AI & Agentic'],
     summary:
-      'Traditional physiotherapy relies on rigid, static exercise plans that ignore how recovery actually fluctuates—leading to patient disengagement and avoidable setbacks. I helped design a responsive virtual physiotherapy experience that pairs real-time motion and pain signals with clinician oversight.',
-    recognition: {
-      prefix: 'Recognized for customer experience innovation at the ',
-      label: 'Insurance Times Tech & Innovation Awards 2025',
-      url: 'https://blog.dochq.co.uk/insurance-times-tech-innovation-awards-why-responsive-rehab-is-the-future-of-msk-health/',
-    },
+      'Remote-first physiotherapy triage aligned with NHS guidelines, combining conversational dialogue with anonymized pose estimation for Range of Motion analysis.',
     problem:
       'Existing remote physio tools compromise privacy with raw video or lack clinical precision for early intervention.',
     solution:
@@ -351,7 +341,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       executiveSummary:
-        'Traditional physiotherapy relies on rigid, static exercise plans that ignore how recovery actually fluctuates—leading to patient disengagement and avoidable setbacks. I helped design a responsive virtual physiotherapy experience that pairs real-time motion and pain signals with clinician oversight.',
+        'A remote triage experience for musculoskeletal pain that talks patients through their symptoms and measures movement with anonymised pose tracking. Clinicians get a clear, NHS-aligned summary before the first appointment.',
       meta: {
         role: 'Product & Conversational UX Designer',
         duration: '12 weeks',
@@ -1074,4 +1064,86 @@ export const projects: Project[] = [
           id: 'workflow',
           title: 'Transparent 3-step AI + human workflow',
           summary:
-            'Broke down the production
+            'Broke down the production pipeline into product-specific model training, expert designer refinement, and custom environment styling.',
+          bullets: [
+            'Clear explanation of product-specific AI fine-tuning',
+            'Explicit human design QA for shadows, textures, and proportions',
+            'Custom room environments without physical studio constraints',
+          ],
+          visual: {
+            type: 'image',
+            src: '/images/unstudio-process.png',
+            alt: 'Unstudio AI three-step workflow: Fine-Tuned AI Models, Expert-Led Editing, and Creative Freedom',
+          },
+        },
+        {
+          id: 'use-cases',
+          title: 'Category-led retail showcase',
+          summary:
+            'Organized visual proof around real furniture, lighting, and home decor applications for brands like Wakefit, Orange Tree, and Hometown.',
+          bullets: [
+            'Context-rich interior scenes across sofas, dining, and decor accents',
+            'Consistent brand styling across multiple angles and rooms',
+            'Social proof anchored in recognizable retail partners',
+          ],
+          visual: {
+            type: 'image',
+            src: '/images/unstudio-usecases.png',
+            alt: 'Unstudio AI retail use cases featuring furniture and home decor renders',
+          },
+        },
+        {
+          id: 'pricing',
+          title: 'Scannable B2B pricing & packaging',
+          summary:
+            'Structured commercial terms into clear cards covering per-product model training, included edited renders, and add-on image pricing.',
+          bullets: [
+            'Upfront per-product training cost and minimum commitment',
+            'Included edited images per trained SKU',
+            'Transparent per-image scaling and custom enterprise path',
+          ],
+          visual: {
+            type: 'image',
+            src: '/images/unstudio-pricing.png',
+            alt: 'Unstudio AI pricing cards detailing product training and per-image rates',
+          },
+        },
+      ],
+      takeaways: {
+        impact: [
+          {
+            title: 'Aligned UX with commercial clarity',
+            body: 'Turned a complex AI rendering pipeline into a structured, self-explanatory product story for retail buyers.',
+          },
+          {
+            title: 'Bridged research and front-end execution',
+            body: 'Combined user discovery with hands-on UI implementation to ship cohesive, responsive layouts quickly during early launch.',
+          },
+        ],
+        learnings: [
+          {
+            title: 'In generative AI, process transparency builds trust',
+            body: 'Showing where human craft refines AI output matters just as much as showcasing the final generated image.',
+          },
+          {
+            title: 'Document 0-to-1 work in its historical context',
+            body: 'Even when an early-stage startup later pivots its direction, clearly framing the user problem and shipped work keeps the case study grounded and credible.',
+          },
+        ],
+      },
+    },
+  },
+]
+
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug)
+}
+
+export function getAdjacentProjects(slug: string) {
+  const index = projects.findIndex((p) => p.slug === slug)
+  return {
+    index,
+    previous: projects[(index - 1 + projects.length) % projects.length],
+    next: projects[(index + 1) % projects.length],
+  }
+}
