@@ -341,7 +341,7 @@ export const projects: Project[] = [
     recognition: {
       prefix: 'Recognised at the ',
       label: 'Insurance Times Tech & Innovation Awards 2025',
-      url: 'https://www.insurancetimes.co.uk/',
+      url: 'https://blog.dochq.co.uk/insurance-times-tech-innovation-awards-why-responsive-rehab-is-the-future-of-msk-health/',
     },
     visual: {
       type: 'strip',
