@@ -29,9 +29,25 @@ export function CaseHero({ project }: { project: Project }) {
           <p className="font-serif text-2xl italic text-muted-foreground md:col-span-4 md:text-3xl">
             {project.tagline}
           </p>
-          <p className="text-pretty text-lg leading-relaxed md:col-span-8 md:text-xl">
-            {cs.executiveSummary}
-          </p>
+          <div className="space-y-3 md:col-span-8">
+            <p className="text-pretty text-lg leading-relaxed md:text-xl">
+              {cs.executiveSummary}
+            </p>
+            {project.recognition && (
+              <p className="text-sm text-muted-foreground">
+                {project.recognition.prefix}
+                <a
+                  href={project.recognition.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 text-foreground hover:text-brand"
+                >
+                  {project.recognition.label}
+                </a>
+                .
+              </p>
+            )}
+          </div>
         </div>
       </Reveal>
 
