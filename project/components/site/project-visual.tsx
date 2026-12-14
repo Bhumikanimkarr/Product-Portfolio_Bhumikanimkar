@@ -42,6 +42,20 @@ export function ProjectVisual({
         />
       )}
 
+      {visual.type === 'video' && (
+        <video
+          src={visual.src}
+          poster={visual.poster}
+          aria-label={visual.alt}
+          className="h-full w-full object-cover"
+          autoPlay
+          loop
+          muted
+          playsInline
+          controls
+        />
+      )}
+
       {visual.type === 'strip' && (
         <div
           role="img"
