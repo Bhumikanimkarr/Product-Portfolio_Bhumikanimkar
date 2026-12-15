@@ -566,7 +566,7 @@ export const projects: Project[] = [
     visual: {
       type: 'stack',
       primary: {
-        src: '/images/adicare-dashboard.webp',
+        src: '/ADICARE hospital mgmt dashboard.mp4',
         alt: 'AdiCare doctor overview dashboard with appointment stats and schedule timeline',
       },
       secondary: {
