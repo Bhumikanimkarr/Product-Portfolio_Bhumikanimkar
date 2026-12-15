@@ -570,11 +570,11 @@ export const projects: Project[] = [
         alt: 'AdiCare doctor overview dashboard with appointment stats and schedule timeline',
       },
       secondary: {
-        src: '/images/adicare-scribe.webp',
+        src: '/ADICARE hospital mgmt dashboard.mp4',
         alt: 'AdiCare AI scribe recording a consultation',
       },
       device: {
-        src: '/images/adicare-device.webp',
+        src: '/ADICARE hospital mgmt dashboard.mp4',
         alt: 'AdiCare smart writing pad with stylus',
       },
     },
