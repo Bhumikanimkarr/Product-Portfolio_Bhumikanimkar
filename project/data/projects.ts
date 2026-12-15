@@ -78,6 +78,7 @@ export type Project = {
   solution: string
   metrics: Metric[]
   visual: ProjectVisual
+  heroVisual?: ProjectVisual
   link?: string
   recognition?: {
     prefix: string
@@ -563,6 +564,11 @@ export const projects: Project[] = [
       { value: 'Ask AI', label: 'Built-in analysis' },
     ],
     visual: {
+      type: 'image',
+      src: '/adicare%20device%20image.webp',
+      alt: 'AdiCare smart writing pad and clinical dashboard',
+    },
+    heroVisual: {
       type: 'video',
       src: '/ADICARE%20hospital%20mgmt%20dashboard.mp4',
       alt: 'AdiCare hospital management dashboard walkthrough video',
@@ -966,6 +972,11 @@ export const projects: Project[] = [
       { value: 'B2B', label: 'Furniture & decor focus' },
     ],
     visual: {
+      type: 'image',
+      src: '/unstudio%20ai%20cover.png',
+      alt: 'Unstudio AI product photography cover showcase',
+    },
+    heroVisual: {
       type: 'video',
       src: '/unstudio_realtime_demo.mp4',
       alt: 'Unstudio AI product demonstration video',
