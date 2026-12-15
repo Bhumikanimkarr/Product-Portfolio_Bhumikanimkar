@@ -978,7 +978,7 @@ export const projects: Project[] = [
     ],
     visual: {
       type: 'video',
-      src: '/unstudio-demo-replacement.mp4',
+      src: '/unstudio_realtime_demo.mp4',
       alt: 'Unstudio AI product demonstration video',
     },
     caseStudy: {
