@@ -564,19 +564,9 @@ export const projects: Project[] = [
       { value: 'Ask AI', label: 'Built-in analysis' },
     ],
     visual: {
-      type: 'stack',
-      primary: {
-        src: '/ADICARE hospital mgmt dashboard.mp4',
-        alt: 'AdiCare doctor overview dashboard with appointment stats and schedule timeline',
-      },
-      secondary: {
-        src: '/ADICARE hospital mgmt dashboard.mp4',
-        alt: 'AdiCare AI scribe recording a consultation',
-      },
-      device: {
-        src: '/ADICARE hospital mgmt dashboard.mp4',
-        alt: 'AdiCare smart writing pad with stylus',
-      },
+      type: 'video',
+      src: '/ADICARE%20hospital%20mgmt%20dashboard.mp4',
+      alt: 'AdiCare hospital management dashboard walkthrough video',
     },
     caseStudy: {
       executiveSummary:
