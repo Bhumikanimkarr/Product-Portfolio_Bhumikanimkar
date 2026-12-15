@@ -66,7 +66,11 @@ export function CaseHero({ project }: { project: Project }) {
 
       <Reveal delay={200} className="mt-10">
         <div className="rounded-[2rem] border bg-card p-3 shadow-xl md:p-4">
-          <ProjectVisual visual={project.visual} priority className="aspect-[16/9] rounded-[1.5rem]" />
+          <ProjectVisual
+            visual={project.heroVisual ?? project.visual}
+            priority
+            className="aspect-[16/9] rounded-[1.5rem]"
+          />
         </div>
       </Reveal>
     </header>
