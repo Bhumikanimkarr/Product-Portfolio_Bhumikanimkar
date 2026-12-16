@@ -47,7 +47,7 @@ export function Contact() {
             <span className="font-serif font-normal italic text-brand">effortless?</span>
           </h2>
           <p className="max-w-lg text-base text-white/70 sm:text-lg">
-            Full-time Product & UX roles in AI, healthcare and enterprise SaaS.
+            Open to full-time Product & UX roles in AI, healthcare and enterprise SaaS.
           </p>
           <a
             href={`mailto:${contact.email}`}
