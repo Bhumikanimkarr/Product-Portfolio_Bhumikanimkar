@@ -6,12 +6,11 @@ export const profile = {
   availability: 'Open to full-time Product / UX roles',
   yearsExperience: '4+',
   intro:
-    'User Experience Designer balancing pixels, processes, and people. Turning complex AI, healthcare and enterprise workflows into intuitive products.',
-  bio: "I'm Bhumika, a Product & UX Designer specializing in Conversational AI, B2B Enterprise Systems and Agentic AI. I bridge deep user research with scalable systems thinking to ship high-impact digital products.",
+    'Building a product language and distilling it into my logo. Designing systems for AI, healthcare, enterprise, and regulated products.',
+  bio: "I'm Bhumika, a Product Designer working across Conversational AI, Enterprise Systems, and Agentic AI—combining user research and scalable systems to ship practical products.",
   stats: [
-    { value: '4+', label: 'Years of experience' },
     { value: '13+', label: 'Shipped & concept projects' },
-    { value: 'B2B', label: 'Enterprise & HealthTech focus' },
+    { value: 'B2B, B2C', label: 'Enterprise & HealthTech focus' },
   ],
 }
 
