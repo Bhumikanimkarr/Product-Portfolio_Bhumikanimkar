@@ -10,9 +10,9 @@ export function About() {
           <p className="text-pretty text-2xl leading-snug md:text-4xl">
             {profile.bio.split('Conversational AI')[0]}
             <span className="font-serif italic text-brand">
-              Conversational AI, B2B Enterprise Systems and Agentic AI.
-            </span>{' '}
-            {profile.bio.split('Agentic AI.')[1]}
+              Conversational AI, B2B Enterprise Systems and Agentic AI
+            </span>
+            {profile.bio.split('Agentic AI')[1]}
           </p>
           <p className="font-mono text-xs uppercase tracking-widest text-white/50">
             {profile.location}
@@ -30,7 +30,7 @@ export function About() {
             {profile.stats.map((s) => (
               <div key={s.label} className="flex items-baseline justify-between gap-4 bg-ink p-5">
                 <dt className="text-sm text-white/60">{s.label}</dt>
-                <dd className="text-4xl font-semibold tracking-tight">{s.value}</dd>
+                <dd className="whitespace-nowrap text-3xl font-semibold tracking-tight">{s.value}</dd>
               </div>
             ))}
           </dl>
