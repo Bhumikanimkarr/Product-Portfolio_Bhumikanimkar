@@ -116,11 +116,11 @@ export const projects: Project[] = [
     category: 'B2B Enterprise SaaS / AI',
     filters: ['Enterprise SaaS', 'AI & Agentic'],
     summary:
-      'Reimagining document intelligence across Healthcare, Finance, Supply Chain and HR with automated parsing and gamified validation workflows.',
+      'Reimagining document intelligence across Healthcare, Finance, Supply Chain, and HR with automated parsing and gamified validation workflows.',
     problem:
       'Traditional OCR tools fail on handwritten and multi-format documents, causing manual file sharing and slow reviews.',
     solution:
-      'An AI parsing platform with Markdown/JSON exports, batch uploads and human-in-the-loop validator workflows.',
+      'An AI parsing platform with Markdown/JSON exports, batch uploads, and human-in-the-loop validator workflows.',
     metrics: [
       { value: '~95%', label: 'AI accuracy' },
       { value: '4', label: 'Industries served' },
@@ -128,8 +128,8 @@ export const projects: Project[] = [
     ],
     visual: {
       type: 'image',
-      src: '/images/docurate-frames.png',
-      alt: 'Docurate admin console, create-project modal and validator console screens',
+      src: '/DOCURATE%20HOMEPAGE%20THUMBNAIL.jpeg',
+      alt: 'Docurate document viewer and parsed form output preview',
       pan: 'y',
     },
     caseStudy: {
@@ -186,7 +186,7 @@ export const projects: Project[] = [
           },
           {
             source: 'Stakeholder interviews',
-            title: 'Every industry groups work differently',
+            title: 'Every industry group works differently',
             body: 'Finance grouped by vendor, healthcare by patient and HR by employee. A rigid folder system would not fit everyone.',
           },
           {
@@ -334,7 +334,7 @@ export const projects: Project[] = [
     problem:
       'Existing remote physio tools compromise privacy with raw video or lack clinical precision for early intervention.',
     solution:
-      'A privacy-first conversational triage flow with skeletal keypoint tracking, clinical red-flag categorization and clinician review dashboards.',
+      'A privacy-first conversational triage flow with skeletal keypoint tracking, clinical red-flag categorization, and clinician review dashboards.',
     metrics: [
       { value: '85%', label: 'Usability score' },
       { value: '+64%', label: 'Trust score' },
