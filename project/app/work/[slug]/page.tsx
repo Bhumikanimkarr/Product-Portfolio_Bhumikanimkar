@@ -46,7 +46,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <ImpactStrip project={project} />
         <ProblemSection problem={cs.problem} />
         <ResearchSection research={cs.research} />
-        <ProcessSection process={cs.process} />
+        <ProcessSection process={cs.process} slug={project.slug} />
         <SolutionSection solution={cs.solution} />
         <TakeawaysSection takeaways={cs.takeaways} />
         <NextProject next={next} />
