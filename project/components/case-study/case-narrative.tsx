@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { ArrowRight, Quote } from 'lucide-react'
-import type { CaseStudy } from '@/data/projects'
+import type { CaseStudy, Project } from '@/data/projects'
 import { Reveal } from '@/components/site/reveal'
 import { SolutionTabs } from './solution-tabs'
+import { DocurateUserFlow } from './DocurateUserFlow'
 
 function CaseSection({
   id,
@@ -103,7 +104,13 @@ export function ResearchSection({ research }: { research: CaseStudy['research'] 
   )
 }
 
-export function ProcessSection({ process }: { process: CaseStudy['process'] }) {
+export function ProcessSection({
+  process,
+  slug,
+}: {
+  process: CaseStudy['process']
+  slug?: Project['slug']
+}) {
   return (
     <CaseSection
       id="process"
@@ -133,26 +140,35 @@ export function ProcessSection({ process }: { process: CaseStudy['process'] }) {
       </Reveal>
 
       <Reveal className="mt-10">
-        <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Information architecture</h3>
-        <div className="mt-4 rounded-2xl border bg-card p-5">
-          <div className="grid gap-4 sm:grid-cols-3">
-            {process.architecture.map((node) => (
-              <div key={node.group} className="flex flex-col">
-                <p className="rounded-xl bg-ink px-3 py-2 text-center text-sm font-medium text-primary-foreground">
-                  {node.group}
-                </p>
-                <ul className="ml-4 mt-2 flex flex-col gap-1.5 border-l-2 border-dashed border-brand/40 pl-4">
-                  {node.items.map((item) => (
-                    <li key={item} className="relative rounded-lg bg-secondary px-3 py-1.5 text-xs">
-                      <span aria-hidden className="absolute -left-4 top-1/2 h-px w-4 bg-brand/40" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+        {slug === 'docurate' ? (
+          <>
+            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">User flow</h3>
+            <DocurateUserFlow />
+          </>
+        ) : (
+          <>
+            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Information architecture</h3>
+            <div className="mt-4 rounded-2xl border bg-card p-5">
+              <div className="grid gap-4 sm:grid-cols-3">
+                {process.architecture.map((node) => (
+                  <div key={node.group} className="flex flex-col">
+                    <p className="rounded-xl bg-ink px-3 py-2 text-center text-sm font-medium text-primary-foreground">
+                      {node.group}
+                    </p>
+                    <ul className="ml-4 mt-2 flex flex-col gap-1.5 border-l-2 border-dashed border-brand/40 pl-4">
+                      {node.items.map((item) => (
+                        <li key={item} className="relative rounded-lg bg-secondary px-3 py-1.5 text-xs">
+                          <span aria-hidden className="absolute -left-4 top-1/2 h-px w-4 bg-brand/40" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
+          </>
+        )}
       </Reveal>
 
       <Reveal className="mt-10">
