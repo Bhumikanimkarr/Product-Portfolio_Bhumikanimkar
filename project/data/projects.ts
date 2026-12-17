@@ -275,7 +275,7 @@ export const projects: Project[] = [
       },
       process: {
         intro:
-          'I mapped the Phase 2 end-to-end flow across Product Admin (Deecogs), upload/ID routing, Processor (#838383), and Validator (#876726) tracks so AI handles parsing and people focus on verification.',
+          'To keep multi-format document processing predictable at scale, I mapped how files move from initial project creation and ID routing into dedicated processing and validation paths—separating machine extraction from human verification so nothing gets lost in handoffs.',
         flow: [
           { title: 'Create project', detail: 'Choose document type and industry template' },
           { title: 'Batch upload', detail: 'Drag in PDFs, scans and photos' },
