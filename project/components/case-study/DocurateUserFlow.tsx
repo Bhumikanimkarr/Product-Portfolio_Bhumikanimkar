@@ -53,8 +53,8 @@ const TRACKS: FlowTrackConfig[] = [
 
 const TABS: { id: FlowTrack; label: string }[] = [
   { id: 'all', label: 'All tracks' },
-  { id: 'processor', label: 'Processor (#838383)' },
-  { id: 'validator', label: 'Validator (#876726)' },
+  { id: 'processor', label: 'Processor flow' },
+  { id: 'validator', label: 'Validator flow' },
 ]
 
 export function DocurateUserFlow() {
@@ -64,17 +64,17 @@ export function DocurateUserFlow() {
     filter === 'all' ? TRACKS : TRACKS.filter((t) => t.id === filter)
 
   return (
-    <div className="mt-4 rounded-2xl border bg-card p-5 text-foreground">
+    <div className="mt-4 rounded-2xl border bg-card p-4 sm:p-5 text-foreground">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b pb-3.5">
         <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-muted-foreground">
           <span>PHASE 2 FLOW</span>
           <span className="inline-flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-[#838383]" />
-            838383 — Processor
+            Processor flow
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-[#876726]" />
-            876726 — Validator
+            Validator flow
           </span>
         </div>
 
@@ -103,39 +103,39 @@ export function DocurateUserFlow() {
 
       {/* Horizontal tree canvas */}
       <div className="overflow-x-auto pb-2">
-        <div className="flex min-w-[740px] items-center gap-0">
+        <div className="flex min-w-[680px] items-center gap-0">
           {/* Column 1: Entry & Project Setup */}
-          <div className="flex w-48 shrink-0 flex-col gap-2.5">
-            <div className="rounded-xl bg-ink px-3.5 py-2.5 text-xs font-semibold text-primary-foreground">
+          <div className="flex w-44 shrink-0 flex-col gap-2">
+            <div className="rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-primary-foreground">
               Product Admin (Deecogs)
             </div>
-            <div className="ml-3 flex flex-col gap-2 border-l-2 border-dashed border-brand/40 pl-3">
-              <div className="relative rounded-lg border bg-secondary px-3 py-2 text-xs font-medium">
-                <span className="absolute -left-3 top-1/2 h-px w-3 bg-brand/40" />
-                Login -> Project Dashboard
+            <div className="ml-2.5 flex flex-col gap-1.5 border-l-2 border-dashed border-brand/40 pl-2.5">
+              <div className="relative rounded-lg border bg-secondary px-2.5 py-1.5 text-[11px] font-medium leading-snug">
+                <span className="absolute -left-2.5 top-1/2 h-px w-2.5 bg-brand/40" />
+                Login -&gt; Project Dashboard
               </div>
-              <div className="relative rounded-lg border bg-secondary px-3 py-2 text-xs font-medium">
-                <span className="absolute -left-3 top-1/2 h-px w-3 bg-brand/40" />
+              <div className="relative rounded-lg border bg-secondary px-2.5 py-1.5 text-[11px] font-medium leading-snug">
+                <span className="absolute -left-2.5 top-1/2 h-px w-2.5 bg-brand/40" />
                 Create New Project
               </div>
-              <div className="relative rounded-lg border bg-secondary px-3 py-2 text-xs font-medium">
-                <span className="absolute -left-3 top-1/2 h-px w-3 bg-brand/40" />
+              <div className="relative rounded-lg border bg-secondary px-2.5 py-1.5 text-[11px] font-medium leading-snug">
+                <span className="absolute -left-2.5 top-1/2 h-px w-2.5 bg-brand/40" />
                 Upload CTA &amp; Progress Bar
               </div>
             </div>
           </div>
 
           {/* Connector from Entry to Tracks */}
-          <div className="flex w-8 shrink-0 items-center justify-center">
+          <div className="flex w-6 shrink-0 items-center justify-center">
             <div className="h-px w-full border-t-2 border-dashed border-brand/50" />
           </div>
 
           {/* Columns 2-4: Core Track Trees */}
-          <div className="flex flex-1 flex-col gap-5">
+          <div className="flex flex-1 flex-col gap-4">
             {visibleTracks.map((track) => (
               <div
                 key={track.id}
-                className="grid grid-cols-[1fr_24px_1fr_24px_1.15fr] items-center rounded-xl border border-dashed border-border/80 bg-background/60 p-3"
+                className="grid grid-cols-[1fr_20px_1fr_20px_1.15fr] items-center rounded-xl border border-dashed border-border/80 bg-background/60 p-3"
               >
                 {/* Stage A: Track Root & Queue */}
                 <div className="flex flex-col gap-1.5">
@@ -146,7 +146,7 @@ export function DocurateUserFlow() {
                     />
                     <span>{track.label}</span>
                   </div>
-                  <div className="rounded-lg bg-secondary px-3 py-1.5 text-[11px] font-medium">
+                  <div className="rounded-lg bg-secondary px-3 py-1.5 text-[11px] font-medium leading-snug">
                     {track.excelOrGate}
                   </div>
                 </div>
@@ -182,7 +182,7 @@ export function DocurateUserFlow() {
 
                 {/* Stage C: Dashboard & Outputs */}
                 <div className="flex flex-col gap-1.5">
-                  <div className="rounded-lg border bg-card px-3 py-1.5 text-xs font-semibold">
+                  <div className="rounded-lg border bg-card px-3 py-1.5 text-xs font-semibold leading-snug">
                     {track.dashboard.title}
                   </div>
                   <div className="flex flex-col gap-1 border-l-2 border-dashed border-brand/40 pl-2.5">
