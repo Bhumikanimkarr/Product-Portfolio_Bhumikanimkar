@@ -11,6 +11,23 @@ export type MockupId =
   | 'docurate-export'
   | 'msk-chat'
 
+export type FlowDiagramId = 'docurate-phase2'
+
+export type FlowTrackId =
+  | 'admin-setup'
+  | 'upload-routing'
+  | 'processor-flow'
+  | 'validator-flow'
+
+export interface FlowTrackNode {
+  id: string
+  track: FlowTrackId
+  stage: string
+  title: string
+  colorGuide: string
+  nodes: string[]
+}
+
 /**
  * `crop` shows one region of a large screenshot. `size` is the source image's
  * pixel size; `rect` is [x, y, width] of the region to show (height follows the frame's 16:10 ratio).
@@ -34,6 +51,7 @@ export type ProjectVisual =
       device?: { src: string; alt: string }
     }
   | { type: 'mockup'; id: MockupId }
+  | { type: 'flow'; variant: FlowDiagramId }
 
 export type Metric = { value: string; label: string }
 
@@ -94,6 +112,61 @@ export const projectFilters: ('All' | ProjectCategory)[] = [
   'Enterprise SaaS',
   'HealthTech',
   'Security & IAM',
+]
+
+export const docuratePhase2Flow: FlowTrackNode[] = [
+  {
+    id: 'admin-setup',
+    track: 'admin-setup',
+    stage: 'Phase 2 · Admin & Project Setup',
+    title: 'Product Admin (Deecogs), Sub-Admin, Login & Create New Project',
+    colorGuide: '#111111',
+    nodes: [
+      'Product Admin (Deecogs) & Sub-admin branch',
+      'Login to Docurate -> 1st Screen: Project Dashboard',
+      'Create New Project / View All Created Projects',
+      'Project metadata, document type selection, Confirm & Proceed, and validator invites',
+    ],
+  },
+  {
+    id: 'upload-routing',
+    track: 'upload-routing',
+    stage: 'Upload & Batch Routing',
+    title: 'Upload CTA, Progress Bar, Project Excel & File ID Routing',
+    colorGuide: '#E85D2A',
+    nodes: [
+      "Upload CTA -> Progress Bar (Files getting uploaded) -> Upload confirmation & 'This Project is added to the Project's Excel'",
+      "If Single vs. If Bulk upload routing",
+      "Has it's own Document ID vs. Common Project ID",
+      'Option to add more files from Project Card',
+    ],
+  },
+  {
+    id: 'processor-flow',
+    track: 'processor-flow',
+    stage: 'Processor Flow',
+    title: 'Project Metadata, Processing Queue & Main Processor Dashboard',
+    colorGuide: '#838383',
+    nodes: [
+      'Project ID + Project Name, Document Type, Progress Status (Starting, In Progress, Validated, Error)',
+      'Assigned To, Upload Date, Validation Date, Uploaded Document(s)',
+      'Single / Bulk & Document ID branches',
+      'Main Dashboard sections & outputs (Markdown, Text, JSON, Images, Layers, AI Chat Bot, Summary)',
+    ],
+  },
+  {
+    id: 'validator-flow',
+    track: 'validator-flow',
+    stage: 'Validator Flow',
+    title: 'AI Accuracy, Validation States, Actions & Main Validator Dashboard',
+    colorGuide: '#876726',
+    nodes: [
+      'Project ID + Project Name, Document Type, Progress Status, Assigned To, Dates, Uploaded Document(s)',
+      'Single / Bulk & Document ID branches',
+      'AI Accuracy & statuses (Passed, Auto Validation, Failed, Auto Rejected, Pending, Review)',
+      'Action CTAs (Validate, Download, Delete) & Main Dashboard output views',
+    ],
+  },
 ]
 
 const docurateFrames = {
@@ -202,7 +275,7 @@ export const projects: Project[] = [
       },
       process: {
         intro:
-          'I mapped one end-to-end flow shared by all four industries, then designed two role-based consoles on top of it: Admin for setting up projects and Validator for reviewing them.',
+          'I mapped the Phase 2 end-to-end flow across Product Admin (Deecogs), upload/ID routing, Processor (#838383), and Validator (#876726) tracks so AI handles parsing and people focus on verification.',
         flow: [
           { title: 'Create project', detail: 'Choose document type and industry template' },
           { title: 'Batch upload', detail: 'Drag in PDFs, scans and photos' },
@@ -211,9 +284,31 @@ export const projects: Project[] = [
           { title: 'Export', detail: 'Download Markdown or JSON, or push via API' },
         ],
         architecture: [
-          { group: 'Admin console', items: ['All projects', 'Create project', 'Update project', 'All files'] },
-          { group: 'Validator console', items: ['Assigned projects', 'Review queue', 'Side-by-side review'] },
-          { group: 'Outputs', items: ['Markdown export', 'JSON export', 'Audit history'] },
+          {
+            group: 'Admin & Upload Routing',
+            items: [
+              'Product Admin (Deecogs) & Sub-admin',
+              'Project Dashboard & Create New Project',
+              'Upload CTA, Progress Bar & Project Excel',
+              'Single vs. Bulk & Common vs. Own Document ID',
+            ],
+          },
+          {
+            group: 'Processor Flow (#838383)',
+            items: [
+              'Project ID, Document Type & Progress Status',
+              'Assigned To, Upload/Validation Dates & Files',
+              'Main Dashboard & Output Views (Markdown, JSON, Chat, Summary)',
+            ],
+          },
+          {
+            group: 'Validator Flow (#876726)',
+            items: [
+              'AI Accuracy & Review States (Passed, Auto Validation, Failed, Auto Rejected, Pending)',
+              'Action CTAs (Validate, Download, Delete)',
+              'Side-by-side review & output verification',
+            ],
+          },
         ],
         decisions: [
           {
