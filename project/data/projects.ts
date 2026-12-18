@@ -169,12 +169,6 @@ export const docuratePhase2Flow: FlowTrackNode[] = [
   },
 ]
 
-const docurateFrames = {
-  src: '/images/docurate-frames.png',
-  size: [1146, 1380] as [number, number],
-  background: '#ababab',
-}
-
 const mskFrames = {
   src: '/images/msk-frames.png',
   size: [1632, 476] as [number, number],
@@ -346,7 +340,7 @@ export const projects: Project[] = [
           id: 'create',
           title: 'Guided project setup',
           summary:
-            'Creating a project is one focused modal: choose a document type, pick an industry template, and name it.',
+            'Creating a project is one focused modal: choose a document type, pick an industry template and name it.',
           bullets: [
             'Chip-based document type picker',
             'Industry templates preload extraction fields',
@@ -369,10 +363,9 @@ export const projects: Project[] = [
             'Inline editing with change history',
           ],
           visual: {
-            type: 'crop',
-            ...docurateFrames,
-            alt: 'Update project view with extracted table beside the original document',
-            rect: [397, 150, 340],
+            type: 'image',
+            src: '/images/side%20by%20side%20validation%20console.png',
+            alt: 'Docurate side-by-side validation console showing document details, extracted table, and preview',
           },
         },
         {
