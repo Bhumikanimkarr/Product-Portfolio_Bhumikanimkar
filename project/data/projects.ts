@@ -387,7 +387,11 @@ export const projects: Project[] = [
             'Batch download across a whole project',
             'API-ready schema per template',
           ],
-          visual: { type: 'mockup', id: 'docurate-export' },
+          visual: {
+            type: 'image',
+            src: '/images/docurate%20structured%20export%20viewer.png',
+            alt: 'Docurate structured export viewer showing Markdown, Text, JSON, Images, and Layout tabs alongside project rows',
+          },
         },
         {
           id: 'confidence-validation',
