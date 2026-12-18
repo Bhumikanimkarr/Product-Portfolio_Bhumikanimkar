@@ -337,10 +337,9 @@ export const projects: Project[] = [
             'One-click entry to update or reassign',
           ],
           visual: {
-            type: 'crop',
-            ...docurateFrames,
+            type: 'image',
+            src: '/images/Admin%20Console.png',
             alt: 'Docurate admin console showing project cards with document thumbnails',
-            rect: [30, 278, 360],
           },
         },
         {
@@ -354,10 +353,9 @@ export const projects: Project[] = [
             'Same modal for new and edited projects',
           ],
           visual: {
-            type: 'crop',
-            ...docurateFrames,
+            type: 'image',
+            src: '/images/guided%20project%20setup%20frame.png',
             alt: 'Create project modal with document type and template selection',
-            rect: [397, 398, 340],
           },
         },
         {
