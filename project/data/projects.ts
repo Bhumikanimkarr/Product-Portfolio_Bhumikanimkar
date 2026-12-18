@@ -346,7 +346,7 @@ export const projects: Project[] = [
           id: 'create',
           title: 'Guided project setup',
           summary:
-            'Creating a project is one focused modal: choose a document type, pick an industry template and name it.',
+            'Creating a project is one focused modal: choose a document type, pick an industry template, and name it.',
           bullets: [
             'Chip-based document type picker',
             'Industry templates preload extraction fields',
@@ -354,7 +354,7 @@ export const projects: Project[] = [
           ],
           visual: {
             type: 'image',
-            src: '/images/guided%20project%20setup%20frame.png',
+            src: '/images/side%20by%20side%20validation%20console.png',
             alt: 'Create project modal with document type and template selection',
           },
         },
