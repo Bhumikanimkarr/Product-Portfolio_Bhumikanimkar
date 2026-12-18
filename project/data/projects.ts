@@ -136,7 +136,7 @@ export const docuratePhase2Flow: FlowTrackNode[] = [
     colorGuide: '#E85D2A',
     nodes: [
       "Upload CTA -> Progress Bar (Files getting uploaded) -> Upload confirmation & 'This Project is added to the Project's Excel'",
-      "If Single vs. If Bulk upload routing",
+      'If Single vs. If Bulk upload routing',
       "Has it's own Document ID vs. Common Project ID",
       'Option to add more files from Project Card',
     ],
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       executiveSummary:
-        'Docurate turns messy, handwritten and multi-format documents into clean structured data. I designed the admin and validator consoles so AI does the heavy lifting and people only check what matters.',
+        'Docurate turns messy, handwritten and multi-format documents into clean structured data. Admin and validator consoles pair AI extraction with targeted human review so teams only check what matters.',
       meta: {
         role: 'Lead Product Designer',
         duration: '8 weeks',
@@ -243,7 +243,7 @@ export const projects: Project[] = [
       },
       research: {
         intro:
-          'I looked at how documents actually move through each industry, from upload to the system they end up in, and where people lose time along the way.',
+          'Mapping end-to-end document movement across healthcare, finance, supply chain and HR exposed where teams lose time from upload to downstream systems.',
         methods: [
           'Stakeholder interviews',
           'Validator shadowing',
@@ -275,7 +275,7 @@ export const projects: Project[] = [
       },
       process: {
         intro:
-          'To keep multi-format document processing predictable at scale, I mapped how files move from initial project creation and ID routing into dedicated processing and validation paths—separating machine extraction from human verification so nothing gets lost in handoffs.',
+          'To keep multi-format document processing predictable at scale, files move from initial project creation and ID routing into dedicated processing and validation tracks—separating machine extraction from human verification so handoffs stay clear.',
         flow: [
           { title: 'Create project', detail: 'Choose document type and industry template' },
           { title: 'Batch upload', detail: 'Drag in PDFs, scans and photos' },
@@ -389,6 +389,22 @@ export const projects: Project[] = [
           ],
           visual: { type: 'mockup', id: 'docurate-export' },
         },
+        {
+          id: 'confidence-validation',
+          title: 'Confidence-scored validation',
+          summary:
+            'Ongoing projects surface AI accuracy, auto-validation status, and row-level actions so validators focus on flagged items.',
+          bullets: [
+            'Filter by Processed, Validated, or Rejected states',
+            'Inspect AI accuracy and auto-validation badges per row',
+            'Quick view, download, and delete actions from the table',
+          ],
+          visual: {
+            type: 'image',
+            src: '/Validate%20with%20confidence%20scores.jpg',
+            alt: 'Docurate Ongoing Projects table showing AI accuracy, auto validation status, and row actions',
+          },
+        },
       ],
       takeaways: {
         impact: [
@@ -447,7 +463,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       executiveSummary:
-        'A remote triage experience for musculoskeletal pain that talks patients through their symptoms and measures movement with anonymised pose tracking. Clinicians get a clear, NHS-aligned summary before the first appointment.',
+        'A remote triage experience for musculoskeletal pain that guides patients through symptom intake and measures movement with anonymised pose tracking, handing clinicians an NHS-aligned summary before the first appointment.',
       meta: {
         role: 'Product & Conversational UX Designer',
         duration: '12 weeks',
@@ -483,7 +499,7 @@ export const projects: Project[] = [
       },
       research: {
         intro:
-          'I combined clinical guidance with patient interviews to understand what a safe, trustworthy remote assessment needs to cover.',
+          'Clinical guidance and patient interviews shaped what a safe, trustworthy remote assessment needs to cover.',
         methods: [
           'NHS MSK pathway review',
           'Physiotherapist interviews',
@@ -702,7 +718,7 @@ export const projects: Project[] = [
       },
       research: {
         intro:
-          'I observed consultations and spoke with doctors and front-desk staff to understand how a typical clinic day runs.',
+          'Consultation shadowing and interviews with doctors and front-desk staff clarified how a typical clinic day runs.',
         methods: ['Clinic observation', 'Doctor interviews', 'Front-desk interviews', 'Device testing'],
         insights: [
           {
@@ -724,7 +740,7 @@ export const projects: Project[] = [
       },
       process: {
         intro:
-          'I designed three surfaces that share one patient record: the pad for ink, the scribe for voice and the dashboard for the whole practice.',
+          'Three surfaces share one patient record: the pad for ink, the scribe for voice and the dashboard for practice-wide visibility.',
         flow: [
           { title: 'Book', detail: 'New patient or follow-up' },
           { title: 'Consult', detail: 'Write on the pad, scribe listens' },
@@ -840,7 +856,7 @@ export const projects: Project[] = [
       },
       research: {
         intro:
-          'I talked to employees and IT admins and reviewed how leading identity platforms handle sign-in and access control.',
+          'Interviews with employees and IT admins, paired with a review of leading identity platforms, surfaced where sign-in and access control break down.',
         methods: [
           'Employee interviews',
           'IT admin interviews',
@@ -872,7 +888,7 @@ export const projects: Project[] = [
       },
       process: {
         intro:
-          'I split the product into two clear experiences: a fast sign-in for every employee and a role-based console for admins, both sharing one identity model.',
+          'The product splits into two clear experiences sharing one identity model: a fast sign-in for every employee and a role-based console for admins.',
         flow: [
           { title: 'Open any app', detail: 'Redirect to one Authlynk sign-in' },
           { title: 'Choose a method', detail: 'Passkey, authenticator code or magic link' },
@@ -995,7 +1011,7 @@ export const projects: Project[] = [
         ],
       },
       research: {
-        intro: 'I worked with clinicians to understand how they read scans and make decisions today.',
+        intro: 'Contextual inquiry and clinician interviews mapped how screening teams read scans and make decisions today.',
         methods: ['Contextual inquiry', 'Clinician interviews', 'Workflow mapping'],
         insights: [
           {
@@ -1078,7 +1094,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       executiveSummary:
-        'In 2024, I worked as a UI Developer and UX Researcher during the initial launch of Unstudio AI when the company focused on AI-generated product photography for furniture, lighting, and home decor brands. I researched how retail buyers evaluate AI visuals against traditional studio shoots and built responsive UI flows that turned skepticism into clear product understanding.',
+        'During Unstudio AI’s 2024 launch as an AI product photography platform for furniture, lighting, and home decor brands, UI development and UX research focused on how retail buyers evaluate AI visuals against studio shoots—turning skepticism into responsive flows and clear product framing.',
       meta: {
         role: 'UI Developer & UX Researcher',
         duration: '2024 (Launch phase)',
@@ -1110,7 +1126,7 @@ export const projects: Project[] = [
       },
       research: {
         intro:
-          'I interviewed prospective e-commerce and catalog stakeholders and audited competing AI photography tools to uncover what prevented furniture brands from switching away from physical shoots.',
+          'Discovery with prospective e-commerce and catalog stakeholders—alongside a competitive audit of AI photography tools—uncovered what held furniture brands back from leaving physical shoots.',
         methods: [
           'Stakeholder & buyer discovery',
           'Competitive AI photography audit',
@@ -1137,7 +1153,7 @@ export const projects: Project[] = [
       },
       process: {
         intro:
-          'I translated these research findings into a narrative page architecture and built responsive UI components that guided visitors from visual proof to workflow clarity and pricing.',
+          'These findings shaped a narrative page architecture and responsive UI components that guided visitors from visual proof to workflow clarity and pricing.',
         flow: [
           { title: 'Visual proof', detail: 'Lead with photorealistic interior renders to establish quality immediately' },
           { title: 'Value framing', detail: 'Compare studio bottlenecks against AI speed, accuracy, and cost' },
