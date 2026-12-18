@@ -354,7 +354,7 @@ export const projects: Project[] = [
           ],
           visual: {
             type: 'image',
-            src: '/images/side%20by%20side%20validation%20console.png',
+            src: '/images/guided%20project%20setup%20frame.png',
             alt: 'Create project modal with document type and template selection',
           },
         },
