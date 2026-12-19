@@ -1232,7 +1232,7 @@ export const projects: Project[] = [
           ],
           visual: {
             type: 'image',
-            src: '/unstudio%20step%203.png',
+            src: '/images/unstudio%20step3.png',
             alt: 'Unstudio AI staged canvas beside generated render with prompt chips, Vary, Enhance, Save, and Download actions',
           },
         },
