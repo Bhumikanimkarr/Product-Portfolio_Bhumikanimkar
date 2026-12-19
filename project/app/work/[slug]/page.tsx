@@ -1,55 +1,9 @@
-import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { getAdjacentProjects, getProject, projects } from '@/data/projects'
-import { CaseNav } from '@/components/case-study/case-nav'
-import { CaseHero, ImpactStrip } from '@/components/case-study/case-hero'
-import {
-  ProblemSection,
-  ProcessSection,
-  ResearchSection,
-  SolutionSection,
-  TakeawaysSection,
-} from '@/components/case-study/case-narrative'
-import { NextProject } from '@/components/case-study/next-project'
-
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }))
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}): Promise<Metadata> {
-  const { slug } = await params
-  const project = getProject(slug)
-  if (!project) return {}
-  return {
-    title: `${project.title}: ${project.tagline} | Bhumika Nimkar`,
-    description: project.caseStudy.executiveSummary,
-  }
-}
-
-export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const project = getProject(slug)
-  if (!project) notFound()
-
-  const { index, next } = getAdjacentProjects(slug)
-  const cs = project.caseStudy
-
-  return (
-    <>
-      <CaseNav index={index} total={projects.length} title={project.title} next={next} />
-      <main>
-        <CaseHero project={project} />
-        <ImpactStrip project={project} />
-        <ProblemSection problem={cs.problem} />
-        <ResearchSection research={cs.research} />
-        <ProcessSection process={cs.process} slug={project.slug} />
-        <SolutionSection solution={cs.solution} />
         {cs.showcase && (
-          <section className="py-16 overflow-hidden" aria-label={cs.showcase.title}>
+          <section
+            id="showcase"
+            aria-labelledby="showcase-title"
+            className="mx-auto max-w-6xl overflow-hidden px-5 py-20 md:px-8 md:py-28"
+          >
             <style>{`
               @keyframes unstudioMarqueeScroll {
                 0% { transform: translate3d(0, 0, 0); }
@@ -60,12 +14,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               }
             `}</style>
 
-            <div className="mx-auto max-w-6xl px-6 mb-8">
-              <p className="text-xs tracking-widest uppercase opacity-60">
+            <div className="mb-10 max-w-2xl">
+              <p className="text-xs font-medium tracking-[0.2em] uppercase text-muted-foreground">
                 {cs.showcase.eyebrow}
               </p>
-              <h2 className="mt-2 text-3xl font-semibold">{cs.showcase.title}</h2>
-              <p className="mt-2 max-w-2xl opacity-75">{cs.showcase.subtitle}</p>
+              <h2
+                id="showcase-title"
+                className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+              >
+                {cs.showcase.title}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                {cs.showcase.subtitle}
+              </p>
             </div>
 
             <div className="relative w-full overflow-hidden">
@@ -85,13 +46,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 {[...cs.showcase.images, ...cs.showcase.images].map((img, idx) => (
                   <div
                     key={`${img.src}-${idx}`}
+                    className="border border-border"
                     style={{
                       width: '300px',
                       height: '300px',
                       flexShrink: 0,
                       borderRadius: '16px',
                       overflow: 'hidden',
-                      backgroundColor: '#f5f5f5',
+                      backgroundColor: 'var(--card)',
                     }}
                   >
                     <img
@@ -111,10 +73,3 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </div>
           </section>
         )}
-        <TakeawaysSection takeaways={cs.takeaways} />
-        <NextProject next={next} />
-      </main>
-      <CaseNav index={index} total={projects.length} title={project.title} next={next} position="bottom" />
-    </>
-  )
-}
