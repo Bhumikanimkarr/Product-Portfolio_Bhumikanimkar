@@ -79,6 +79,12 @@ export type CaseStudy = {
     bullets: string[]
     visual?: ProjectVisual
   }[]
+  showcase?: {
+    eyebrow: string
+    title: string
+    subtitle: string
+    images: { src: string; alt: string }[]
+  }
   takeaways: {
     impact: { title: string; body: string }[]
     learnings: { title: string; body: string }[]
@@ -1237,6 +1243,27 @@ export const projects: Project[] = [
           },
         },
       ],
+      showcase: {
+        eyebrow: '05 · DELIVERED SHOOTS',
+        title: 'Photoshoots shipped with Unstudio.',
+        subtitle:
+          'Onboarded teams including Kaya, Wakefit, Orange Tree, and Hometown used the platform to generate campaign visuals across skincare, jewelry, and furniture.',
+        images: [
+          { src: '/images/1.webp', alt: 'Unstudio AI delivered product shoot 1' },
+          { src: '/images/2.webp', alt: 'Unstudio AI delivered product shoot 2' },
+          { src: '/images/3.jpg', alt: 'Unstudio AI delivered product shoot 3' },
+          { src: '/images/4.webp', alt: 'Unstudio AI delivered product shoot 4' },
+          { src: '/images/5.webp', alt: 'Unstudio AI delivered product shoot 5' },
+          { src: '/images/6.webp', alt: 'Unstudio AI delivered product shoot 6' },
+          { src: '/images/7.webp', alt: 'Unstudio AI delivered product shoot 7' },
+          { src: '/images/8.webp', alt: 'Unstudio AI delivered product shoot 8' },
+          { src: '/images/9.webp', alt: 'Unstudio AI delivered product shoot 9' },
+          { src: '/images/10.webp', alt: 'Unstudio AI delivered product shoot 10' },
+          { src: '/images/11.webp', alt: 'Unstudio AI delivered product shoot 11' },
+          { src: '/images/12.webp', alt: 'Unstudio AI delivered product shoot 12' },
+          { src: '/images/13.png', alt: 'Unstudio AI delivered product shoot 13' },
+        ],
+      },
       takeaways: {
         impact: [
           {
