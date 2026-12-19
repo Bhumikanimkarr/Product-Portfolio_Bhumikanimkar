@@ -50,6 +50,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <SolutionSection solution={cs.solution} />
         {cs.showcase && (
           <section className="py-16 overflow-hidden" aria-label={cs.showcase.title}>
+            <style>{`
+              @keyframes unstudioMarqueeScroll {
+                0% { transform: translate3d(0, 0, 0); }
+                100% { transform: translate3d(-50%, 0, 0); }
+              }
+              @media (prefers-reduced-motion: reduce) {
+                .unstudio-marquee-anim { animation: none !important; }
+              }
+            `}</style>
+
             <div className="mx-auto max-w-6xl px-6 mb-8">
               <p className="text-xs tracking-widest uppercase opacity-60">
                 {cs.showcase.eyebrow}
@@ -58,18 +68,42 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <p className="mt-2 max-w-2xl opacity-75">{cs.showcase.subtitle}</p>
             </div>
 
-            <div className="unstudio-marquee-wrap relative w-full overflow-hidden">
-              <div className="unstudio-marquee-track gap-5 pr-5">
+            <div className="relative w-full overflow-hidden">
+              <div
+                className="unstudio-marquee-anim"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  flexWrap: 'nowrap',
+                  alignItems: 'stretch',
+                  gap: '20px',
+                  width: 'max-content',
+                  willChange: 'transform',
+                  animation: 'unstudioMarqueeScroll 55s linear infinite',
+                }}
+              >
                 {[...cs.showcase.images, ...cs.showcase.images].map((img, idx) => (
                   <div
                     key={`${img.src}-${idx}`}
-                    className="h-[260px] sm:h-[300px] w-[260px] sm:w-[300px] shrink-0 rounded-2xl overflow-hidden bg-neutral-100"
+                    style={{
+                      width: '300px',
+                      height: '300px',
+                      flexShrink: 0,
+                      borderRadius: '16px',
+                      overflow: 'hidden',
+                      backgroundColor: '#f5f5f5',
+                    }}
                   >
                     <img
                       src={img.src}
                       alt={img.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
+                      loading="eager"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
                     />
                   </div>
                 ))}
