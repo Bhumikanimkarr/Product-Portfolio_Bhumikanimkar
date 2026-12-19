@@ -96,6 +96,7 @@ export type Project = {
   solution: string
   metrics: Metric[]
   visual: ProjectVisual
+  previewVisual?: ProjectVisual
   heroVisual?: ProjectVisual
   link?: string
   recognition?: {
@@ -455,6 +456,11 @@ export const projects: Project[] = [
       type: 'image',
       src: '/MSK%20Thumbnail%20homepage.png',
       alt: 'MSK Triage homepage preview showing symptoms, interview question, possible conditions, and next steps',
+    },
+    previewVisual: {
+      type: 'video',
+      src: '/dochq%20demo.mp4',
+      alt: 'MSK triage flow: guided stretch with pose tracking, completion screen and screening summary dashboard',
     },
     heroVisual: {
       type: 'video',
