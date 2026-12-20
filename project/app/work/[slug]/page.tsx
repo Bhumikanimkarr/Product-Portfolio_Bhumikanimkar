@@ -69,16 +69,17 @@ export default async function CaseStudyPage({
             `}</style>
 
             <div className="mx-auto max-w-6xl px-5 md:px-8 mb-10">
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-primary-foreground/65">
-                {cs.showcase.eyebrow}
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
+                {cs.showcase.eyebrow.replace('·', '—')}
               </p>
               <h2
                 id="showcase-title"
-                className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl"
+                className="mt-3 text-4xl font-semibold tracking-tight text-primary-foreground md:text-5xl"
               >
-                {cs.showcase.title}
+                Photoshoots shipped with{' '}
+                <span className="font-serif font-normal italic text-brand">Unstudio.</span>
               </h2>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-primary-foreground/75">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/75">
                 {cs.showcase.subtitle}
               </p>
             </div>
