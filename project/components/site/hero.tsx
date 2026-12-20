@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { ArrowDownRight } from 'lucide-react'
 import { profile } from '@/data/site'
 
 function SplitWord({
@@ -90,13 +90,6 @@ export function Hero() {
           >
             See the work
             <ArrowDownRight className="size-4 transition-transform group-hover:rotate-45" />
-          </a>
-          <a
-            href="#contact"
-            className="group flex items-center gap-2 rounded-full border bg-card px-5 py-3 text-sm font-medium transition-colors hover:border-ink"
-          >
-            {"Let's talk"}
-            <ArrowUpRight className="size-4" />
           </a>
         </div>
       </div>
