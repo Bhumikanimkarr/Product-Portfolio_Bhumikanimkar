@@ -56,7 +56,7 @@ export function Nav() {
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <a
-            href="/images/Bhumika_Nimkar_Resume_ProductDesigner.pdf"
+            href="/Bhumika_Nimkar_Resume_ProductDesigner.pdf"
             download="Bhumika_Nimkar_Resume_ProductDesigner.pdf"
             aria-label="Download Resume PDF"
             className="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-neutral-900/20 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 shadow-xs transition hover:border-neutral-900/35 hover:bg-neutral-50 active:scale-[0.99] sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm"
