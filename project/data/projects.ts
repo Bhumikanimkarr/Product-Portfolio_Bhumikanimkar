@@ -459,7 +459,7 @@ export const projects: Project[] = [
       url: 'https://blog.dochq.co.uk/insurance-times-tech-innovation-awards-why-responsive-rehab-is-the-future-of-msk-health/',
     },
     visual: {
-      type: 'image',
+      type: 'video',
       src: '/dochq%20demo.mp4',
       alt: 'MSK Triage homepage preview showing symptoms, interview question, possible conditions, and next steps',
     },
