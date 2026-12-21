@@ -97,6 +97,7 @@ export type Project = {
   tagline: string
   category: string
   filters: ProjectCategory[]
+  hidden?: boolean
   summary: string
   problem: string
   solution: string
@@ -988,6 +989,7 @@ export const projects: Project[] = [
     tagline: 'Clinical decision-support interface',
     category: 'Clinical AI / HealthTech',
     filters: ['HealthTech', 'AI & Agentic'],
+    hidden: true,
     summary:
       'A diagnostic decision-support interface that assists clinicians with early detection workflows and clear data interpretation.',
     problem:
@@ -1290,15 +1292,22 @@ export const projects: Project[] = [
   },
 ]
 
+export const visibleProjects = projects.filter((p) => !p.hidden)
+
 export function getProject(slug: string) {
-  return projects.find((p) => p.slug === slug)
+  return visibleProjects.find((p) => p.slug === slug)
 }
 
 export function getAdjacentProjects(slug: string) {
-  const index = projects.findIndex((p) => p.slug === slug)
+  const list = visibleProjects
+  const index = list.findIndex((p) => p.slug === slug)
+  if (index === -1) {
+    return { index: -1, previous: list[list.length - 1], next: list[0] }
+  }
   return {
     index,
-    previous: projects[(index - 1 + projects.length) % projects.length],
-    next: projects[(index + 1) % projects.length],
+    previous: list[(index - 1 + list.length) % list.length],
+    next: list[(index + 1) % list.length],
   }
 }
+```[cite: 7]
