@@ -97,7 +97,6 @@ export type Project = {
   tagline: string
   category: string
   filters: ProjectCategory[]
-  hidden?: boolean
   summary: string
   problem: string
   solution: string
@@ -984,102 +983,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'aiims',
-    title: 'AIIMS Breast Cancer Detection',
-    tagline: 'Clinical decision-support interface',
-    category: 'Clinical AI / HealthTech',
-    filters: ['HealthTech', 'AI & Agentic'],
-    hidden: true,
-    summary:
-      'A diagnostic decision-support interface that assists clinicians with early detection workflows and clear data interpretation.',
-    problem:
-      'AI findings were hard for clinicians to interpret and verify quickly during high-volume screening.',
-    solution:
-      'End-to-end research and UI for a reviewer that surfaces AI regions of interest, confidence and a clinician-first accept or override flow.',
-    metrics: [
-      { value: 'Clinical', label: 'UX focus' },
-      { value: 'E2E', label: 'Research & UI' },
-    ],
-    visual: { type: 'mockup', id: 'aiims' },
-    caseStudy: {
-      executiveSummary:
-        'A decision-support reviewer that helps clinicians understand AI screening results quickly. The clinician always makes the final call.',
-      meta: {
-        role: 'UX Researcher & Designer',
-        duration: 'Research project',
-        team: 'Clinicians & ML researchers',
-        platform: 'Web (clinical workstation)',
-      },
-      impact: [
-        { value: 'Clinical', label: 'UX focus' },
-        { value: 'E2E', label: 'Research & UI' },
-        { value: '1', label: 'Clinician-first review flow' },
-      ],
-      problem: {
-        intro:
-          'Screening clinicians review many cases a day. AI predictions were useful but hard to read and verify under time pressure.',
-        points: [
-          { title: 'Black-box results', body: 'Clinicians couldn\u2019t see why the model flagged a region.' },
-          { title: 'High volume, little time', body: 'Every extra click in a review slows down the whole screening queue.' },
-          { title: 'Unclear accountability', body: 'It wasn\u2019t obvious how to record when a clinician disagreed with the AI.' },
-        ],
-      },
-      research: {
-        intro: 'Contextual inquiry and clinician interviews mapped how screening teams read scans and make decisions today.',
-        methods: ['Contextual inquiry', 'Clinician interviews', 'Workflow mapping'],
-        insights: [
-          {
-            source: 'Clinician interviews',
-            title: 'Show where, then how sure',
-            body: 'Clinicians wanted the region of interest first, with confidence as supporting context.',
-          },
-          {
-            source: 'Contextual inquiry',
-            title: 'Overrides must be fast',
-            body: 'Disagreeing with the AI had to be as quick as agreeing, or clinicians would ignore the tool.',
-          },
-        ],
-      },
-      process: {
-        intro: 'The reviewer follows how clinicians already read a case, with AI help layered on top.',
-        flow: [
-          { title: 'Open case', detail: 'Patient context and scan' },
-          { title: 'See regions', detail: 'AI regions of interest highlighted' },
-          { title: 'Check confidence', detail: 'Clear confidence per finding' },
-          { title: 'Decide', detail: 'Accept or override with a reason' },
-        ],
-        architecture: [
-          { group: 'Worklist', items: ['Queue', 'Priority', 'Status'] },
-          { group: 'Reviewer', items: ['Scan viewer', 'AI findings', 'Decision panel'] },
-        ],
-        decisions: [
-          {
-            title: 'Clinician always decides',
-            body: 'AI findings are suggestions. The accept or override action is always the clinician\u2019s.',
-          },
-        ],
-      },
-      solution: [
-        {
-          id: 'reviewer',
-          title: 'AI-assisted reviewer',
-          summary: 'Regions of interest, confidence and a one-click accept or override flow in one view.',
-          bullets: ['Highlighted regions of interest', 'Confidence shown per finding', 'Accept or override with a reason'],
-          visual: { type: 'mockup', id: 'aiims' },
-        },
-      ],
-      takeaways: {
-        impact: [
-          { title: 'Explainable results', body: 'Clinicians can see where and how confident the AI is.' },
-          { title: 'Clear accountability', body: 'Every decision is recorded, including overrides.' },
-        ],
-        learnings: [
-          { title: 'AI should support, not replace', body: 'Keeping the clinician in control was key to trust.' },
-        ],
-      },
-    },
-  },
-  {
     slug: 'unstudio-ai',
     title: 'Unstudio AI',
     tagline: 'AI product photography platform',
@@ -1292,22 +1195,15 @@ export const projects: Project[] = [
   },
 ]
 
-export const visibleProjects = projects.filter((p) => !p.hidden)
-
 export function getProject(slug: string) {
-  return visibleProjects.find((p) => p.slug === slug)
+  return projects.find((p) => p.slug === slug)
 }
 
 export function getAdjacentProjects(slug: string) {
-  const list = visibleProjects
-  const index = list.findIndex((p) => p.slug === slug)
-  if (index === -1) {
-    return { index: -1, previous: list[list.length - 1], next: list[0] }
-  }
+  const index = projects.findIndex((p) => p.slug === slug)
   return {
     index,
-    previous: list[(index - 1 + list.length) % list.length],
-    next: list[(index + 1) % list.length],
+    previous: projects[(index - 1 + projects.length) % projects.length],
+    next: projects[(index + 1) % projects.length],
   }
 }
-```[cite: 7]
