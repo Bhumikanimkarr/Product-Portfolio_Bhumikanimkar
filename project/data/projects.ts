@@ -460,7 +460,7 @@ export const projects: Project[] = [
     },
     visual: {
       type: 'image',
-      src: '/MSK%20Thumbnail%20homepage.png',
+      src: '/dochq%20demo.mp4',
       alt: 'MSK Triage homepage preview showing symptoms, interview question, possible conditions, and next steps',
     },
     previewVisual: {
